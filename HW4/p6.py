@@ -6,7 +6,7 @@ import functions as f
 plt.rcParams['text.usetex'] = True
 
 s_i_1 = [0, 0]
-s_i_2 = [np.radians(10), 0]
+s_i_2 = [np.radians(0.5), 0]
 
 t_span_1 = (0, 20)
 t_eval_1 = np.linspace(0, 20, 2001)
@@ -15,12 +15,12 @@ t_eval_2 = np.linspace(0, 20, 2001)
 t_span_3 = (0, 50)
 t_eval_3 = np.linspace(0, 50, 5001)
 
-sol_a_1 = solve_ivp(f.ddp_var, t_span_1, s_i_1, args=(0.5,), t_eval=t_eval_1, rtol=1e-10, atol=1e-14)
-sol_a_2 = solve_ivp(f.ddp_var, t_span_1, s_i_2, args=(0.5,), t_eval=t_eval_1, rtol=1e-10, atol=1e-14)
-sol_b_1 = solve_ivp(f.ddp_var, t_span_2, s_i_1, args=(0.9,), t_eval=t_eval_2, rtol=1e-10, atol=1e-14)
-sol_b_2 = solve_ivp(f.ddp_var, t_span_2, s_i_2, args=(0.9,), t_eval=t_eval_2, rtol=1e-10, atol=1e-14)
-sol_c_1 = solve_ivp(f.ddp_var, t_span_3, s_i_1, args=(1.05,), t_eval=t_eval_3, rtol=1e-10, atol=1e-14)
-sol_c_2 = solve_ivp(f.ddp_var, t_span_3, s_i_2, args=(1.05,), t_eval=t_eval_3, rtol=1e-10, atol=1e-14)
+sol_a_1 = solve_ivp(f.ddp_var, t_span_1, s_i_1, args=(0.5,), t_eval=t_eval_1, rtol=1e-12, atol=1e-14)
+sol_a_2 = solve_ivp(f.ddp_var, t_span_1, s_i_2, args=(0.5,), t_eval=t_eval_1, rtol=1e-12, atol=1e-14)
+sol_b_1 = solve_ivp(f.ddp_var, t_span_2, s_i_1, args=(0.9,), t_eval=t_eval_2, rtol=1e-12, atol=1e-14)
+sol_b_2 = solve_ivp(f.ddp_var, t_span_2, s_i_2, args=(0.9,), t_eval=t_eval_2, rtol=1e-12, atol=1e-14)
+sol_c_1 = solve_ivp(f.ddp_var, t_span_3, s_i_1, args=(1.05,), t_eval=t_eval_3, rtol=1e-12, atol=1e-14)
+sol_c_2 = solve_ivp(f.ddp_var, t_span_3, s_i_2, args=(1.05,), t_eval=t_eval_3, rtol=1e-12, atol=1e-14)
 
 dt_a = np.log(np.abs(sol_a_2.y[0] - sol_a_1.y[0]))
 dt_b = np.log(np.abs(sol_b_2.y[0] - sol_b_1.y[0]))
@@ -49,6 +49,8 @@ ax[2].set_title(r'$\gamma = 1.05$')
 fig.suptitle('Damped driven pendulum lyapunov constants')
 
 fig.tight_layout()
+
+# plt.show()
 fig.savefig('./figures/6abc_ddp_lya.png', dpi=300)
 
 

@@ -6,7 +6,7 @@ import functions as f
 plt.rcParams['text.usetex'] = True
 
 s_i_1 = [np.radians(90), 0]
-s_i_2 = [np.radians(100), 0]
+s_i_2 = [np.radians(90.5), 0]
 
 t_span_1 = (0, 20)
 t_eval_1 = np.linspace(0, 20, 2001)
@@ -49,6 +49,7 @@ ax[2].set_title(r'$\gamma = 1.05$')
 fig.suptitle('Damped driven pendulum lyapunov constants')
 
 fig.tight_layout()
+# plt.show()
 fig.savefig('./figures/7_ddp_lya.png', dpi=300)
 
 
