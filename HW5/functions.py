@@ -7,11 +7,11 @@ om_0 = 3 * np.pi # Intrinsic frequency, P1 [rad/s]
 beta = 3 / 4 * np.pi # Linear drag coefficient, P1 [s^-1]
 
 # Problem 2
-G = 6.6743e-10 # Gravitational constant, P2 [m^3kg^-1s^-2]
+G = 6.6743e-11 # Gravitational constant, P2 [m^3kg^-1s^-2]
 m_sun = 2e30 # Sun mass, P2 [kg]
 m_earth = 6e24 # Earth mass, P2 [kg]
-AU = 150000e6 # Earth-Sun distance (or astronomical unit), P2 [km]
-yr = 365 * 24 * 3600 # 1 year in seconds, P2 [s]
+AU = 150000e6 # Earth-Sun distance (or astronomical unit), P2 [m]
+yr = 31_556_952 # 1 year in seconds, P2 [s]
 sp = 2 * np.pi * AU / yr # Linear speed of Earth orbit, P2 [m/s]
 
 
@@ -55,11 +55,13 @@ def grav_s_e(t:float, s:tuple) -> list:
         Returns:
             [float, float]: ``[dr/dt, dv/dt]`` where dr/dt is the velocity [m/s] and dv/dt is the acceleration [m/s^2].
     """
-    rx, vx, ry, vy = s
+    rx, ry, vx, vy = s
     # G = 6.6743e-10 # Gravitational constant, P2 [m^3kg^-1s^-2]
     # m_sun = 2e30 # Sun mass, P2 [kg]
     # m_earth = 6e24 # Earth mass, P2 [kg]
-    # AU = 150000e6 # Earth-Sun distance (or astronomical unit), P2 [km]
-    ax = -rx * G * m_sun / (AU ** 3)
-    ay = -ry * G * m_sun / (AU ** 3)
-    return [vx, ax, vy, ay]
+    # AU = 150000e6 # Earth-Sun distance (or astronomical unit), P2 [m]
+    r = np.sqrt(rx ** 2 + ry ** 2)
+    ax = -rx * G * m_sun / (r ** 3)
+    ay = -ry * G * m_sun / (r ** 3)
+    return [vx, vy, ax, ay]
+
