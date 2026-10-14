@@ -14,6 +14,9 @@ AU = 150000e6 # Earth-Sun distance (or astronomical unit), P2 [m]
 yr = 31_556_952 # 1 year in seconds, P2 [s]
 sp = 2 * np.pi * AU / yr # Linear speed of Earth orbit, P2 [m/s]
 
+# Problem 5
+m_moon = 7.35e22 # Moon mass, P5 [kg]
+r_me = 3.8e8 # Earth-Moon distance, P5 [m]
 
 def ddp(t:float, s:tuple, gamma:float, omega_0:float, beta:float, omega_d:float) -> list:
     """Returns the time derivatives of a damped driven pendulum [dtheta/dt, domega/dt]
@@ -65,3 +68,28 @@ def grav_s_e(t:float, s:tuple) -> list:
     ay = -ry * G * m_sun / (r ** 3)
     return [vx, vy, ax, ay]
 
+def grav_n_body(t:float, s:tuple, masses:list) -> list:
+    """Returns the time derivatives [dr/dt, da/dt] of the Earth's movement
+        Args:
+            t (float): current time [s].
+            s (tuple): current state vector ``[r, v]``, where ``r`` is position [m] and ``v`` is velocity [m/s].
+        Returns:
+            [float, float]: ``[dr/dt, dv/dt]`` where dr/dt is the velocity [m/s] and dv/dt is the acceleration [m/s^2].
+    """
+
+    # G = 6.6743e-10 # Gravitational constant, P2 [m^3kg^-1s^-2]
+    
+    ret = []
+    n = len(masses)
+    for j in range(n):
+        rx = s[4 * j]
+        ry = s[4 * j + 1]
+        ax = 0
+        ay = 0
+        for k in range(n):
+            if k != j:
+                c = G * masses[k] / (((s[4 * k] - rx) ** 2 + (s[4 * k + 1] - ry) ** 2) ** 1.5)
+                ax += c * (s[4 * k] - rx)
+                ay += c * (s[4 * k + 1] - ry)
+        ret.extend([s[4 * j + 2], s[4 * j + 3], ax, ay])
+    return ret
