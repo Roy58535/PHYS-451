@@ -18,6 +18,13 @@ sp = 2 * np.pi * AU / yr # Linear speed of Earth orbit, P2 [m/s]
 m_moon = 7.35e22 # Moon mass, P5 [kg]
 r_me = 3.8e8 # Earth-Moon distance, P5 [m]
 
+# Problem 7
+m_mars = 6.4e23 # Mars mass, P7 [kg]
+pe_mars = 207e9 # Mars PE, P7 [m]
+vmax_mars = 26.5e3 # Mars max linear velocity, P7 [m/s]
+v_earth = 29821.7 # Earth linear velocity [m/s]
+cm_sem = 516238 # Sun-Earth-Mars center of mass (from the Sun) [m]
+
 def ddp(t:float, s:tuple, gamma:float, omega_0:float, beta:float, omega_d:float) -> list:
     """Returns the time derivatives of a damped driven pendulum [dtheta/dt, domega/dt]
         Args:
