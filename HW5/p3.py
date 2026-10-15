@@ -32,15 +32,15 @@ sol_d = solve_ivp(f.grav_s_e, t_span_d, s_i_d, t_eval=t_eval_0, rtol=1e-8, atol=
 
 for i in range(1000, len(sol_a.t)):
     if np.abs(sol_a.y[0][i] - f.AU) < 50000:
-        print(f'A Time: {sol_a.t[i] / 3600 / 24 / 365}')
+        print(f'A Time: {sol_a.t[i] / f.yr}')
 
 for i in range(1000, len(sol_b.t)):
     if np.abs(sol_b.y[0][i] - f.AU) < 50000:
-        print(f'B Time: {sol_b.t[i] / 3600 / 24 / 365}')
+        print(f'B Time: {sol_b.t[i] / f.yr}')
 
 for i in range(1000, len(sol_c.t)):
     if np.abs(sol_c.y[0][i] - f.AU) < 100000:
-        print(f'C Time: {sol_c.t[i] / 3600 / 24 / 365}')
+        print(f'C Time: {sol_c.t[i] / f.yr}')
 
 fig, ax = plt.subplots(2, 2, figsize=(12, 12))
 
@@ -74,3 +74,4 @@ for axis in ax.flat:
 fig.suptitle('Earth Trajectory')
 fig.tight_layout()
 fig.savefig('./figures/3abcd_e_traj.png', dpi=300)
+plt.show()

@@ -66,7 +66,7 @@ for axis in ax.flat:
     axis.set_aspect('equal', adjustable='box')
     axis.grid(alpha=0.5)
     axis.set_axisbelow(True)
-    axis.legend()
+    axis.legend(loc='upper right')
 
 fig.suptitle('Earth Trajectory with CHZ')
 fig.tight_layout()

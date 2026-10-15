@@ -38,3 +38,18 @@ ax.legend()
 
 fig.tight_layout()
 fig.savefig('./figures/2e_xy.png', dpi=300)
+
+ke = 0.5 * f.m_earth * np.pow(np.sqrt(sol.y[2] ** 2 + sol.y[3] ** 2), 2)
+pe = -f.G * f.m_earth * f.m_sun / np.sqrt(sol.y[0] ** 2 + sol.y[1] ** 2)
+print(sol.y[0][0])
+print(sol.y[1][0])
+te = ke + pe
+
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot(sol.t, te, color='mediumturquoise', linewidth=1)
+ax.set_xlabel(r'$t\,[\mathrm{s}]$')
+ax.set_ylabel(r'$E\,[\mathrm{J}]$')
+ax.set_title('Total Mechanical Energy of the Earth')
+
+fig.tight_layout()
+fig.savefig('./figures/6_e.png', dpi=300)
