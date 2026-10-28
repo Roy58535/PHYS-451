@@ -2,16 +2,17 @@ import functions as f
 import numpy as np
 import matplotlib.pyplot as plt
 
-def sqr(x):
-    return x ** 2
+def ellipse_upper(x:float) -> float:
+    """The function y(x) that describes the upper half of an ellipse with semi-major axis=2 and semi-minor axis=1
+        Args:
+            x (float): x
+        Returns:
+            float: y(x) = ``sqrt(1-x^2/4)``
+    """
+    return np.sqrt(1 - x ** 2 / 4)
 
-def exp(x):
-    return np.exp(-x)
+def ellipse_area() -> None:
+    """Calculates and logs the area of an ellipse with semi-major axis=2 and semi-minor axis=1 onto the terminal."""
+    print(f'Area: {f.mcint(ellipse_upper, -2, 2, 1000) * 2}')
 
-print(f'x^2, [0,5], N=100: {f.mcint(sqr, 0, 5, 100)}')
-print(f'x^2, [0,5], N=1000: {f.mcint(sqr, 0, 5, 1000)}')
-print(f'x^2, [0,5], N=10000: {f.mcint(sqr, 0, 5, 10000)}')
-
-print(f'e^-x, [0,1], N=100: {f.mcint(exp, 0, 1, 100)}')
-print(f'e^-x, [0,1], N=1000: {f.mcint(exp, 0, 1, 1000)}')
-print(f'e^-x, [0,1], N=10000: {f.mcint(exp, 0, 1, 10000)}')
+ellipse_area()
