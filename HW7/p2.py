@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 plt.rcParams['text.usetex'] = True
 
 x = np.linspace(0, 1, 101)
-y0 = 0.1 * np.exp(-((x - 0.5) ** 2) / (0.05 ** 2))
+y0 = 0.1 * np.exp(-((x - 0.5) ** 2) / 0.05)
 yndt = y0.copy()
 
 t1, y1 = we(
@@ -42,7 +42,7 @@ t2, y2 = we(
 )
 
 plt.figure()
-for i in range(7):
+for i in range(0, 70, 10):
     plt.plot(x, y1[i, :], linewidth=1, label=f"step = {i}")
 
 plt.xlabel(r"$x\,[\mathrm{m}]$")
