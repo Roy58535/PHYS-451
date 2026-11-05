@@ -24,7 +24,7 @@ for i in range(0, 101, 10):
 
 plt.xlabel(r"$x\,[\mathrm{m}]$")
 plt.ylabel(r"$y\,[\mathrm{m}]$")
-plt.legend()
+plt.legend(loc="upper right")
 plt.tight_layout()
 
 plt.savefig("./figures/2c_string.png", dpi=300)
@@ -42,12 +42,12 @@ t2, y2 = we(
 )
 
 plt.figure()
-for i in range(0, 70, 10):
-    plt.plot(x, y1[i, :], linewidth=1, label=f"step = {i}")
+for i in range(0, 7):
+    plt.plot(x, y2[i, :], linewidth=1, label=f"step = {i}")
 
 plt.xlabel(r"$x\,[\mathrm{m}]$")
 plt.ylabel(r"$y\,[\mathrm{m}]$")
-plt.legend()
+plt.legend(loc='upper right')
 plt.tight_layout()
 
 plt.savefig("./figures/2d_string.png", dpi=300)
