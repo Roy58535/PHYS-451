@@ -25,7 +25,7 @@ boundary_points[40, 30:70] = 1
 boundary_points[60, 30:70] = 1
 
 
-v = relax(V0, boundary_points, deltaV)
+v = relax2(V0, boundary_points, deltaV)
 
 plot_potential_3d(x, y, v, "./figures/4a_v.png")
 
@@ -41,6 +41,6 @@ V0[60, 30:70] = -2
 boundary_points[40, 30:70] = 1
 boundary_points[60, 30:70] = 1
 
-v = relax(V0, boundary_points, deltaV)
+v = relax2(V0, boundary_points, deltaV)
 
 plot_potential_3d(x, y, v, "./figures/4b_v.png")
