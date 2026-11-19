@@ -1,40 +1,66 @@
 from functions import *
 import matplotlib.pyplot as plt
 
+plt.rcParams["text.usetex"] = True
+
 def V_square(x:float) -> float:
     if abs(x) <= 1.0:
         return 0
     return 1000.0
 
+def psi_square(n, x):
+    psi = x.copy()
+    psi[(x > 1.0) | (x < -1.0)] = 0
+    psi[(x <= 1.0) & (x >= -1.0)] = np.sin(n * np.pi * (x[(x <= 1.0) & (x >= -1.0)] + 1) / 2)
+    return psi
+
 x_arr = np.linspace(0, 1.5, 1001)
 x_full = np.concatenate((-x_arr[1:][::-1], x_arr))
 
+n = 1
 psi, e = qm_shoot(V_square, x_arr, 1, True, 0.0001)
 psi_full = np.concatenate((psi[1:][::-1], psi))
-print(f"n = 1, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_1.png", "n = 1")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
 
+n = 2
 psi, e = qm_shoot(V_square, x_arr, 1, False, 0.0001)
 psi_full = np.concatenate((-psi[1:][::-1], psi))
-print(f"n = 2, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_2.png", "n = 2")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = -psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
 
+n = 3
 psi, e = qm_shoot(V_square, x_arr, 1.2, True, 0.0001)
 psi_full = np.concatenate((psi[1:][::-1], psi))
-print(f"n = 3, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_3.png", "n = 3")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = -psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
 
+n = 4
 psi, e = qm_shoot(V_square, x_arr, 5, False, 0.0001)
 psi_full = np.concatenate((-psi[1:][::-1], psi))
-print(f"n = 4, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_4.png", "n = 4")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
 
+n = 5
 psi, e = qm_shoot(V_square, x_arr, 11, True, 0.0001)
 psi_full = np.concatenate((psi[1:][::-1], psi))
-print(f"n = 5, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_5.png", "n = 5")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
 
+n = 6
 psi, e = qm_shoot(V_square, x_arr, 20, False, 0.0001)
 psi_full = np.concatenate((-psi[1:][::-1], psi))
-print(f"n = 6, E = {e}")
-plot_psi(x_full, psi_full, "./figures/p2_6.png", "n = 6")
+psi_acc = psi_square(n, x_full)
+psi_acc_norm = -psi_acc / np.sqrt(np.trapezoid(np.abs(psi_acc) ** 2, x_full))
+print(f"n = {n}, E = {e}")
+plot_psi_with_acc(x_full, psi_full, psi_acc_norm, f"./figures/p2_{n}_acc.png", f"n = {n}")
