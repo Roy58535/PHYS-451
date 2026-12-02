@@ -6,11 +6,11 @@ from numpy import ndarray
 
 plt.rcParams["text.usetex"] = True
 
-def metropolis(M: ndarray, T:float, Bext:float) -> None:
+def metropolis(M:ndarray, T:float, Bext:float) -> None:
     """Performs a full sweep of the Metropolis algorithm on M
         Args:
             M (ndarray): input 2-D ising spin lattice [-1 or 1]
-            T (float): temperature [K]
+            T (float): temperature [J/kb]
             Bext (float): external magnetic field [J/mu]
     """
     rng = np.random.default_rng()
@@ -26,7 +26,24 @@ def metropolis(M: ndarray, T:float, Bext:float) -> None:
             )
             eflip = 2 * M[r, c] * (neighbor_spins + Bext)
             
-            p = rng.uniform()
-            if eflip <= 0 or p < np.exp(-eflip / kb / T):
+            p = rng.random()
+            if eflip <= 0 or p < np.exp(-eflip / T):
                 M[r, c] *= -1
-    
+
+def plot_magnetization(t:ndarray, mag:ndarray, label:str, save_path:str) -> None:
+    plt.figure()
+    plt.plot(t, mag, color="mediumturquoise", label=label, linewidth=1)
+    plt.xlabel(r"$t$")
+    plt.ylabel(r"$M_{approx}=\langle s \rangle$")
+    plt.legend(loc="upper right")
+    plt.savefig(save_path, dpi=300)
+    plt.close()
+
+def plot_bifurcation(T:ndarray, mag_mean:list, save_path:str) -> None:
+    plt.figure()
+    plt.plot(T, mag_mean, color="mediumturquoise", linewidth=1)
+    plt.xlabel(r"$T\,[\mathrm{J/k_B}]$")
+    plt.ylabel(r"$\langle |M| \rangle$")
+    # plt.legend(loc="upper right")
+    plt.savefig(save_path, dpi=300)
+    plt.close()
