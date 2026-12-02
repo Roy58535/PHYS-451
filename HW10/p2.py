@@ -14,14 +14,14 @@ def evolve(T):
 
     plot_magnetization(t, mag, rf"$T={T}\,[\mathrm{{K}}]$", f"./figures/2_t{T}.png")
 
-T = [1, 1.5, 2.0, 2.25, 2.5]
-for temp in T:
-    evolve(temp)
+# T = [1, 1.5, 2.0, 2.25, 2.5]
+# for temp in T:
+#     evolve(temp)
 
-T = np.linspace(0.5, 5, 101)
+T = np.linspace(0.05, 5, 100)
 mag_mean = 0
 mag_mean_list = []
-for i in range(101):
+for i in range(100):
     spins = np.full(shape=(10, 10), fill_value=1)
     mag_mean = abs(np.mean(spins))
 
